@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+@import "tailwindcss";
+
+/* ─── CSS Custom Properties ─────────────────────────────────── */
+:root {
+  --green-primary: #0F6B43;
+  --green-secondary: #1C8C6C;
+  --green-accent: #27A786;
+  --cream: #F8F5EE;
+  --beige: #EFE6D5;
+  --gold: #C6A86B;
+  --text: #24332B;
+  --text-muted: #4a6054;
+  --white: #ffffff;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Typography ─────────────────────────────────────────────── */
+.font-serif    { font-family: var(--font-serif); }
+.font-display  { font-family: var(--font-display); }
+.font-sans     { font-family: var(--font-sans); }
+
+/* ─── Lenis smooth scroll target ────────────────────────────── */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ─── Utility classes ────────────────────────────────────────── */
+.section-label {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.headline-serif {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.headline-display {
+  font-family: var(--font-display);
+  line-height: 1.05;
+  color: var(--text);
+}
+
+.body-text {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+/* ─── Clip / Mask utilities ──────────────────────────────────── */
+.clip-text {
+  overflow: hidden;
+  display: block;
+}
+
+/* ─── Gold divider ───────────────────────────────────────────── */
+.gold-line {
+  width: 40px;
+  height: 1px;
+  background-color: var(--gold);
+  display: block;
+}
+
+/* ─── Glass effect ───────────────────────────────────────────── */
+.glass {
+  background: rgba(248, 245, 238, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(198, 168, 107, 0.2);
+}
+
+/* ─── Organic blob shape ─────────────────────────────────────── */
+.blob {
+  border-radius: 60% 40% 70% 30% / 40% 60% 30% 70%;
+}
+
+/* ─── Chapter wrapper ────────────────────────────────────────── */
+.chapter {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--beige);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+/* ─── Selection ──────────────────────────────────────────────── */
+::selection {
+  background: var(--gold);
+  color: var(--cream);
+}
+
+/* ─── Image cover ────────────────────────────────────────────── */
+.img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ─── Floating animation (CSS fallback) ─────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-12px) rotate(2deg); }
+  66%       { transform: translateY(-6px) rotate(-1deg); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-20px); }
+}
+
+@keyframes shimmer {
+  0%   { opacity: 0.4; }
+  50%  { opacity: 0.8; }
+  100% { opacity: 0.4; }
+}
+
+.float        { animation: float 6s ease-in-out infinite; }
+.float-slow   { animation: floatSlow 8s ease-in-out infinite; }
+.shimmer      { animation: shimmer 4s ease-in-out infinite; }
+
+/* ─── Noise texture overlay ──────────────────────────────────── */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+}
+
+/* ─── Horizontal scroll container ───────────────────────────── */
+.h-scroll-container {
+  display: flex;
+  flex-direction: row;
+  width: max-content;
+}
+
+/* ─── Form inputs ────────────────────────────────────────────── */
+.input-field {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(198, 168, 107, 0.4);
+  padding: 12px 0;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.input-field::placeholder {
+  color: rgba(36, 51, 43, 0.4);
+  font-weight: 300;
+}
+
+.input-field:focus {
+  border-bottom-color: var(--gold);
+}
+
+textarea.input-field {
+  resize: none;
+  height: 100px;
+}
+
+/* ─── CTA Button ─────────────────────────────────────────────── */
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 36px;
+  background: var(--green-primary);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s ease, transform 0.2s ease;
+}
+
+.cta-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.cta-btn:hover::after { transform: scaleX(1); }
+.cta-btn:hover { transform: translateY(-1px); }
+
+.cta-btn span { position: relative; z-index: 1; }
